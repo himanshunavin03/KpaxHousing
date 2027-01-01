@@ -6,10 +6,12 @@ import { MapView } from './components/map-view';
 import { ListingRow } from './components/listing-row';
 import { ListingDetail } from './components/listing-detail';
 import { FindLead } from './components/find-lead';
+import { Login } from './components/login';
+import { AuthService } from './core/auth.service';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, FilterBar, MapView, ListingRow, ListingDetail, FindLead],
+  imports: [Header, FilterBar, MapView, ListingRow, ListingDetail, FindLead, Login],
   template: `
   <kp-header />
   @if (svc.page() === 'lead') { <kp-find-lead /> } @else {
@@ -52,7 +54,10 @@ import { FindLead } from './components/find-lead';
   <div class="mtoggle"><button class="btn primary" (click)="view.set(view() === 'map' ? 'list' : 'map')">{{ view() === 'map' ? 'List' : 'Map' }}</button></div>
   }
 
-  @if (svc.open(); as l) { <kp-detail [listing]="l" /> }
+  @if (svc.open(); as l) {
+    @if (auth.user()) { <kp-detail [listing]="l" /> }
+    @else { <kp-login (closed)="closeLogin()" /> }
+  } @else if (auth.asking()) { <kp-login (closed)="closeLogin()" /> }
   @if (svc.toast(); as t) { <div class="toast" role="status">{{ t }}</div> }
   `,
   styles: `
@@ -85,6 +90,8 @@ import { FindLead } from './components/find-lead';
 })
 export class App {
   svc = inject(ListingService);
+  auth = inject(AuthService);
+  closeLogin() { this.auth.asking.set(false); if (this.svc.open()) this.svc.close(); }
   view = signal<'list' | 'map'>('list');
   /** Layout D: "Expand map" switches the slim side map to full width. */
   bigMap = signal(false);

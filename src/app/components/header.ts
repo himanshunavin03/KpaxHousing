@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { ListingService } from '../core/listing.service';
 import { ListingStatus } from '../core/models';
+import { AuthService } from '../core/auth.service';
 
 @Component({
   selector: 'kp-header',
@@ -25,7 +26,8 @@ import { ListingStatus } from '../core/models';
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.4 19.5 11.8 17.5 16.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         Saved homes @if (svc.saved().length) {<span class="n">{{ svc.saved().length }}</span>}
       </button>
-      <button class="signin" (click)="modal.set('signin')">Sign in</button>
+      @if (auth.user(); as u) { <button class="signin" [title]="u.email" (click)="auth.signOut()">Sign out</button> }
+      @else { <button class="signin" (click)="auth.asking.set(true)">Sign in</button> }
     </nav>
   </header>
 
@@ -34,15 +36,6 @@ import { ListingStatus } from '../core/models';
       <div class="dlg" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
         <button class="x" aria-label="Close" (click)="modal.set(null)">×</button>
         @switch (modal()) {
-          @case ('signin') {
-            <h2>Welcome to Kpax</h2>
-            <form (submit)="$event.preventDefault(); done('Sign-in is a demo. Connect your auth provider in header.ts.')">
-              <label class="field">Email<input type="email" required placeholder="you@example.com" autocomplete="email"></label>
-              <label class="field">Password<input type="password" required autocomplete="current-password"></label>
-              <button class="btn primary block">Sign in</button>
-            </form>
-            <p class="fine">New to Kpax? <a href="#" (click)="$event.preventDefault(); done('Account creation is a demo.')">Create account</a></p>
-          }
           @case ('estimate') {
             <h2>What’s my home worth?</h2>
             <p class="fine">Get an instant Kpax Estimate, then list with a local agent.</p>
@@ -111,7 +104,8 @@ import { ListingStatus } from '../core/models';
 })
 export class Header {
   svc = inject(ListingService);
-  modal = signal<null | 'signin' | 'estimate' | 'loan' | 'agent'>(null);
+  auth = inject(AuthService);
+  modal = signal<null | 'estimate' | 'loan' | 'agent'>(null);
   est = signal<number | null>(null);
   agents = [
     { name: 'Dana Price', area: 'River Heights, Bridgwater', i: 'DP', c: '#1849d6' },

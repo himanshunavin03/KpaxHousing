@@ -24,6 +24,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
+import { sendCode, verifyCode } from './auth.mjs';
 
 // Load .env from the project folder (Node 20.12+), whatever folder the server is started from.
 const ENV_FILE = new URL('../.env', import.meta.url);
@@ -47,13 +48,24 @@ http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.end();
-  if (req.method !== 'POST' || !['/api/ai-search', '/api/find-leads'].includes(req.url)) { res.statusCode = 404; return res.end(); }
+  const auth = { '/api/auth/send-code': sendCode, '/api/auth/verify-code': verifyCode }[req.url];
+  if (req.method !== 'POST' || !(auth || ['/api/ai-search', '/api/find-leads'].includes(req.url))) { res.statusCode = 404; return res.end(); }
   let body = '';
   for await (const chunk of req) { body += chunk; if (body.length > 20000) { res.statusCode = 413; return res.end(); } }
   let input;
   try { input = JSON.parse(body || '{}'); } catch { input = {}; }
   if (req.url === '/api/find-leads' && input.stream === true) return streamLeads(input, res);
   res.setHeader('Content-Type', 'application/json');
+  if (auth) {
+    const ip = String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress).split(',')[0].trim();
+    try { res.end(JSON.stringify(await auth(input ?? {}, ip))); }
+    catch (e) {
+      if (!e.expose) console.error(req.url, e);
+      res.statusCode = e.expose ? e.status : 500;
+      res.end(JSON.stringify({ error: e.expose ? e.message : 'Sign-in failed. Please try again.' }));
+    }
+    return;
+  }
   try {
     const out = req.url === '/api/ai-search' ? await aiSearch(input) : await findLeads(input);
     res.end(JSON.stringify(out));
