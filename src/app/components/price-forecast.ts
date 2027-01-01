@@ -72,13 +72,13 @@ const W = 640, H = 260, PAD = { l: 64, r: 20, t: 18, b: 34 };
   .chart { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 6px; }
   svg { width: 100%; height: auto; display: block; font-family: Inter, sans-serif; }
   .grid { stroke: #e8ebf1; } .ylab { font-size: 11px; fill: var(--mute); text-anchor: end; } .xlab { font-size: 11px; fill: var(--mute); text-anchor: middle; }
-  .band { fill: rgb(24 73 214 / 12%); } .edge { fill: none; stroke: rgb(24 73 214 / 35%); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .band { fill: rgb(22 58 99 / 12%); } .edge { fill: none; stroke: rgb(22 58 99 / 35%); stroke-width: 1.5; stroke-dasharray: 4 4; }
   .mid { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
   .dot { fill: #fff; stroke: var(--blue); stroke-width: 2.5; cursor: pointer; } .dot.sel { fill: var(--blue); }
   .tip { fill: var(--ink); } .tip-t { font-size: 11px; fill: #b9c0cc; } .tip-v { font-size: 14px; font-weight: 700; fill: #fff; }
   .legend { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); padding: 4px 6px 4px; }
   .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .legend .m { background: var(--blue); height: 3px; vertical-align: 3px; } .legend .b { background: rgb(24 73 214 / 18%); }
+  .legend .m { background: var(--blue); height: 3px; vertical-align: 3px; } .legend .b { background: rgb(22 58 99 / 18%); }
   .ctl { display: grid; grid-template-columns: 1fr 160px auto; gap: 14px; align-items: end; margin-top: 14px; }
   .ctl input[type=range] { padding: 0; accent-color: var(--blue); }
   .fine { color: var(--mute); font-size: 13px; margin: 10px 0 0; }

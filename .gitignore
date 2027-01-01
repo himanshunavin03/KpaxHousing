@@ -43,5 +43,8 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
+# Emails of people who signed in
+server/data/
+
 # Secrets
 .env

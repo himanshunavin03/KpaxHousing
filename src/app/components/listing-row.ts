@@ -56,17 +56,18 @@ import { crimeFor, crimeLevel } from '../core/crime';
   </article>
   `,
   styles: `
-  article { display: grid; grid-template-columns: minmax(220px, 42%) minmax(0, 1fr); background: #fff; border-radius: 14px; overflow: hidden; cursor: pointer;
-    box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgb(16 24 40 / 5%); transition: box-shadow .15s, transform .15s; min-height: 224px; }
+  article { display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; background: #fff; border-radius: 12px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgb(16 24 40 / 5%); transition: box-shadow .15s, transform .15s; }
+  article:hover { transform: translateY(-4px); }
   article:hover, article.on { box-shadow: 0 0 0 1px var(--line-2), 0 10px 26px rgb(16 24 40 / 13%); }
   article.on { box-shadow: 0 0 0 2px var(--blue), 0 10px 26px rgb(16 24 40 / 13%); }
-  .ph { position: relative; background: #e3e8ee; overflow: hidden; }
+  .ph { position: relative; aspect-ratio: 16 / 10; background: #e3e8ee; overflow: hidden; }
   .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
   article:hover .ph img { transform: scale(1.03); }
   .ph-load { position: absolute; inset: 0; background: linear-gradient(100deg, #e3e8ee 30%, #f1f4f7 50%, #e3e8ee 70%); background-size: 300% 100%; animation: sh 1.3s infinite linear; }
   @keyframes sh { from { background-position: 100% 0 } to { background-position: 0 0 } }
   .tags { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 5px; box-shadow: 0 1px 3px rgb(0 0 0 / 18%); }
+  .tag { border-radius: 99px !important; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 5px; box-shadow: 0 1px 3px rgb(0 0 0 / 18%); }
   .tag.red { background: var(--red); color: #fff; } .tag.dark { background: rgb(17 24 39 / 86%); color: #fff; }
   .heart { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; }
   .heart path { fill: rgb(0 0 0 / 35%); stroke: #fff; stroke-width: 2; } .heart.on path { fill: var(--red); }
@@ -74,9 +75,9 @@ import { crimeFor, crimeLevel } from '../core/crime';
   .nav.p { left: 10px; } .nav.n { right: 10px; } article:hover .nav, .nav:focus-visible { opacity: 1; }
   @media (hover: none) { .nav { opacity: .9; } }
   .count { position: absolute; right: 10px; bottom: 10px; background: rgb(0 0 0 / 55%); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; }
-  .body { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .body { padding: 18px 20px 18px; display: flex; flex-direction: column; gap: 6px; }
   .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-  .price { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .price { font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; letter-spacing: -0.02em; line-height: 1.1; }
   .facts { font-size: 14px; color: var(--ink-2); margin-top: 2px; } .facts i { color: var(--line-2); font-style: normal; margin: 0 2px; }
   .status { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
   .status.sale { background: var(--blue-lt); color: var(--blue); } .status.rent { background: #f0eafc; color: #6d3fd0; } .status.sold { background: #f1f2f4; color: #5b6270; }
@@ -84,7 +85,7 @@ import { crimeFor, crimeLevel } from '../core/crime';
   .head { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .b { font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .b.tour { color: var(--blue); border-color: rgb(24 73 214 / 30%); background: var(--blue-lt); }
+  .b.tour { color: var(--blue); border-color: rgb(22 58 99 / 30%); background: var(--blue-lt); }
   .b.oh { color: #0b5e45; border-color: #bfe5d6; background: #ecf8f3; }
   .b.crime i { width: 7px; height: 7px; border-radius: 50%; }
   .b.fc { color: var(--green); border-color: #bfe5d6; }

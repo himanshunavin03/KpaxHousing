@@ -8,7 +8,7 @@ import { MEDIA } from './media';
  */
 
 const AGENTS: Agent[] = [
-  { name: 'Dana Price', brokerage: 'Kpax Realty Group', phone: '(204) 555-0142', color: '#1849d6' },
+  { name: 'Dana Price', brokerage: 'Kpax Realty Group', phone: '(204) 555-0142', color: '#163a63' },
   { name: 'Leo Martins', brokerage: 'Kpax Realty Group', phone: '(204) 555-0187', color: '#0f9d76' },
   { name: 'Priya Shah', brokerage: 'Kpax Realty Group', phone: '(204) 555-0119', color: '#c2410c' },
 ];
@@ -56,7 +56,7 @@ const RAW: Listing[] = [
     headline: 'Corner condo with river views',
     description: 'A 12th-floor corner condo with floor-to-ceiling windows facing the river. The two bedrooms sit on opposite sides for privacy, and the kitchen has an induction range and full-height pantry. The building has a gym, rooftop terrace and concierge, all a short walk from restaurants and the Forks.',
     features: ['Floor-to-ceiling windows', 'Covered 90 sq ft balcony', 'Gym, rooftop terrace, concierge', 'In-suite laundry', 'Storage locker included', 'Pet friendly building'],
-    palette: { body: '#8ea2b8', roof: '#334155', trim: '#e9eef4', door: '#1f2937', wall: '#eef1f4', floor: '#8a8178', accent: '#1849d6' },
+    palette: { body: '#8ea2b8', roof: '#334155', trim: '#e9eef4', door: '#1f2937', wall: '#eef1f4', floor: '#8a8178', accent: '#163a63' },
     priceHistory: history(389000, 6, 10000), schools: schools('Exchange Elementary', 'Central Middle', 'Gordon Bell High', [6, 6, 7]), agent: AGENTS[1],
   },
   {
@@ -92,7 +92,7 @@ const RAW: Listing[] = [
     headline: 'Two-storey family home by the lakes',
     description: 'A bright two-storey family home a block from Bridgwater Lakes. The main floor has 9-foot ceilings, a large kitchen with island seating and a mudroom off the garage. Upstairs has four bedrooms and a bonus loft.',
     features: ['9 ft main-floor ceilings', 'Bonus loft upstairs', 'Mudroom with built-ins', 'Landscaped yard', 'Walk to lakes and trails', 'Triple-pane windows'],
-    palette: { body: '#e7e2d8', roof: '#3d4148', trim: '#ffffff', door: '#1e3a5f', wall: '#f2efe9', floor: '#b48a5e', accent: '#1e3a5f' },
+    palette: { body: '#e5e7eb', roof: '#3d4148', trim: '#ffffff', door: '#1e3a5f', wall: '#f2efe9', floor: '#b48a5e', accent: '#1e3a5f' },
     priceHistory: history(619000, 14, 15000), schools: schools('Bridgwater School', 'Waverley Middle', 'Vincent Massey', [8, 7, 8]), agent: AGENTS[0],
   },
   {
@@ -164,7 +164,7 @@ const RAW: Listing[] = [
     headline: 'Downtown apartment with skyline views',
     description: 'A bright two-bedroom apartment on the sixth floor, with skyline views, in-suite laundry and a large balcony. Walk to work, the arena and the skywalk system.',
     features: ['In-suite laundry', 'Balcony', 'Skywalk access', 'Fitness room', 'Heat and water included'],
-    palette: { body: '#7d8fa3', roof: '#263241', trim: '#e9eef4', door: '#1f2937', wall: '#f1f3f5', floor: '#9a8f84', accent: '#1849d6' },
+    palette: { body: '#7d8fa3', roof: '#263241', trim: '#e9eef4', door: '#1f2937', wall: '#f1f3f5', floor: '#9a8f84', accent: '#163a63' },
     priceHistory: history(1650, 2, 0, true), schools: schools('Victoria-Albert School', 'Central Middle', 'Gordon Bell High', [6, 6, 7]), agent: AGENTS[1],
   },
   {

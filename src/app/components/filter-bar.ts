@@ -168,7 +168,7 @@ const RENT_PRICES = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000];
   .bar { display: flex; gap: 8px; align-items: center; padding: 10px 20px; height: var(--filters); }
   .search { position: relative; flex: 0 1 380px; display: flex; }
   .search input { width: 100%; height: 44px; border: 1px solid var(--line-2); border-radius: 8px; padding: 0 46px 0 14px; font-size: 16px; background: #fff; }
-  .search input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(24 73 214 / 18%); }
+  .search input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(22 58 99 / 18%); }
   .go { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; background: none; color: var(--blue); border-radius: 6px; display: grid; place-items: center; }
   .sugg { position: absolute; top: 48px; left: 0; right: 0; list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: 10px; box-shadow: var(--shadow-lg); z-index: 5; }
   .sugg li { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 8px; cursor: pointer; color: var(--ink-2); }
@@ -193,7 +193,7 @@ const RENT_PRICES = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000];
   .radio { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; font-weight: 500; } .radio input { accent-color: var(--blue); width: 18px; height: 18px; }
   .save { flex: none; }
   .ai { margin-left: auto; flex: none; height: 44px; border-radius: 8px; border: 0; padding: 0 16px; font-weight: 700; color: #fff; display: flex; gap: 8px; align-items: center;
-    background: linear-gradient(120deg, #5b2be0, #1849d6 55%, #0aa3c2); box-shadow: 0 2px 10px rgb(91 43 224 / 30%); white-space: nowrap; }
+    background: #111827; white-space: nowrap; }
   .ai:hover { filter: brightness(1.08); } .ai.on { box-shadow: 0 0 0 3px rgb(91 43 224 / 25%); }
   @media (max-width: 1180px) { .save { display: none; } }
   @media (max-width: 760px) {

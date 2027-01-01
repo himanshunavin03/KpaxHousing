@@ -118,7 +118,7 @@ import { expectedRate } from '../core/forecast';
             } @else if (l.status === 'rent') {
               <h2>Monthly cost</h2>
               <div class="out solo">
-                <div class="row"><i style="background:#1849d6"></i>Rent<b>\${{ l.price | number }}</b></div>
+                <div class="row"><i style="background:#163a63"></i>Rent<b>\${{ l.price | number }}</b></div>
                 <div class="row"><i style="background:#0c8a66"></i>Utilities (est.)<b>\$180</b></div>
                 <div class="row"><i style="background:#e2a100"></i>Renter’s insurance (est.)<b>\$25</b></div>
                 <div class="row tot">Total<b>\${{ l.price + 205 | number }}/mo</b></div>
@@ -317,7 +317,7 @@ export class ListingDetail {
     const pi = r ? (P * r) / (1 - Math.pow(1 + r, -n)) : P / n;
     const tax = (l.taxesYear || price * 0.011) / 12, ins = 115, hoa = l.hoa ?? 0;
     const parts = [
-      { k: 'Principal and interest', v: pi, c: '#1849d6' },
+      { k: 'Principal and interest', v: pi, c: '#163a63' },
       { k: 'Property tax', v: tax, c: '#0c8a66' },
       { k: 'Home insurance', v: ins, c: '#e2a100' },
       ...(hoa ? [{ k: 'HOA / condo fee', v: hoa, c: '#6d3fd0' }] : []),

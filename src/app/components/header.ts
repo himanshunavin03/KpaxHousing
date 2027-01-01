@@ -16,7 +16,7 @@ import { AuthService } from '../core/auth.service';
       <button (click)="modal.set('loan')">Home loans</button>
     </nav>
     <a class="logo" href="#" (click)="svc.reset()" aria-label="Kpax home">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1849d6"/><path d="M16 6 5 15h3v11h6v-7h4v7h6V15h3z" fill="#fff"/></svg>
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#163a63"/><path d="M16 6 5 15h3v11h6v-7h4v7h6V15h3z" fill="#fff"/></svg>
       <span>Kpax</span>
     </a>
     <nav class="right" aria-label="Account">
@@ -80,9 +80,9 @@ import { AuthService } from '../core/auth.service';
   nav button.on, nav a.on { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); border-radius: 0; }
   nav a.lead { padding: 9px 12px; border-radius: 8px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
   nav a.lead:hover { background: var(--soft); color: var(--blue); }
-  .signin { border: 1px solid var(--line-2) !important; border-radius: 8px !important; margin-left: 6px; }
+  .signin { background: var(--blue) !important; color: #fff !important; border-radius: 8px !important; padding: 9px 18px !important; margin-left: 8px; }
   .n { background: var(--red); color: #fff; font-size: 11px; border-radius: 10px; padding: 1px 6px; }
-  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--blue); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--blue); font: 700 26px var(--serif); } @media (max-width: 760px) { nav.right a.lead { display: none; } }
   @media (max-width: 1100px) { nav.left button:nth-child(n+4), nav.right .agentbtn { display: none; } }
   @media (max-width: 760px) {
     header { grid-template-columns: auto 1fr auto; padding: 0 12px; }
@@ -108,7 +108,7 @@ export class Header {
   modal = signal<null | 'estimate' | 'loan' | 'agent'>(null);
   est = signal<number | null>(null);
   agents = [
-    { name: 'Dana Price', area: 'River Heights, Bridgwater', i: 'DP', c: '#1849d6' },
+    { name: 'Dana Price', area: 'River Heights, Bridgwater', i: 'DP', c: '#163a63' },
     { name: 'Leo Martins', area: 'Downtown and condos', i: 'LM', c: '#0c8a66' },
     { name: 'Priya Shah', area: 'Charleswood, Wolseley', i: 'PS', c: '#c2410c' },
   ];

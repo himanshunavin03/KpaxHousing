@@ -1,6 +1,6 @@
 // Email sign-in: send a 6-digit code, check it, hand back a signed session token.
 //
-//   POST /api/auth/send-code    { email }        → { ok: true }
+//   POST /api/auth/send-code    { email }        → { ok: true }, or a session if this email was verified before
 //   POST /api/auth/verify-code  { email, code }  → { email, token, expiresAt }
 //
 // Settings (.env locally, Environment on Render):
@@ -8,6 +8,7 @@
 //   MAIL_FROM      the sender address you verified in Brevo
 //   AUTH_SECRET    any long random text; signs the session tokens
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { isVerified, rememberVerified } from './users.mjs';
 
 const CODE_MINUTES = 10;
 const MAX_TRIES = 5;
@@ -18,6 +19,7 @@ const SESSION_DAYS = 30;
 
 const codes = new Map();                   // email → { hash, expires, tries, sentAt }
 const ipSends = new Map();                 // ip → [times]
+const ipLogins = new Map();                // ip → [times] of sign-ins without a code
 let daySends = [];
 let devSecret;
 
@@ -38,6 +40,12 @@ function cleanEmail(v) {
 export async function sendCode({ email: raw }, ip) {
   const email = cleanEmail(raw), now = Date.now();
   secret();                                // fail early if the server isn't set up
+  if (await isVerified(email)) {           // verified once before: the email is enough
+    const logins = (ipLogins.get(ip) ?? []).filter(t => now - t < 3_600_000);
+    if (logins.length >= 30) throw fail(429, 'Too many sign-ins. Try again later.');
+    ipLogins.set(ip, [...logins, now]);
+    return session(email);
+  }
   for (const [k, v] of codes) if (v.expires < now) codes.delete(k);
 
   const last = codes.get(email)?.sentAt ?? 0;
@@ -87,6 +95,11 @@ export async function verifyCode({ email: raw, code }) {
   const given = Buffer.from(sign(email + ':' + String(code ?? '').trim())), want = Buffer.from(entry.hash);
   if (given.length !== want.length || !timingSafeEqual(given, want)) throw fail(400, 'That code is not right. Check the email and try again.');
   codes.delete(email);                     // one use only
+  await rememberVerified(email);
+  return session(email);
+}
+
+function session(email) {
   const expiresAt = Date.now() + SESSION_DAYS * 86_400_000;
   const body = Buffer.from(JSON.stringify({ email, expiresAt })).toString('base64url');
   return { email, expiresAt, token: `${body}.${sign(body)}` };

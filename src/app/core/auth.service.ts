@@ -13,10 +13,17 @@ export class AuthService {
   /** True while the sign-in box was opened from the header. */
   readonly asking = signal(false);
 
-  sendCode(email: string) { return post<{ ok: true }>('/api/auth/send-code', { email }); }
+  /** Sends a code to a new email. An email verified before is signed in straight away. */
+  async sendCode(email: string) {
+    const r = await post<Session | { ok: true }>('/api/auth/send-code', { email });
+    if ('token' in r) this.keep(r);
+  }
 
   async verify(email: string, code: string) {
-    const s = await post<Session>('/api/auth/verify-code', { email, code });
+    this.keep(await post<Session>('/api/auth/verify-code', { email, code }));
+  }
+
+  private keep(s: Session) {
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage off: signed in until reload */ }
     this.user.set(s);
     this.asking.set(false);

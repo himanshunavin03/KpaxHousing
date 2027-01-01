@@ -11,10 +11,10 @@ import { AuthService } from '../core/auth.service';
       <button class="x" type="button" aria-label="Close" (click)="closed.emit()">×</button>
       @if (!sent()) {
         <h2 id="login-title">Sign in or register</h2>
-        <p class="fine">Enter your email to see home details. We’ll send you a 6-digit code.</p>
+        <p class="fine">Enter your email to see home details. First time here? We’ll send you a 6-digit code.</p>
         <form (submit)="$event.preventDefault(); send(em.value)">
           <label class="field">Email<input #em type="email" required [value]="email()" placeholder="you@example.com" autocomplete="email"></label>
-          <button class="btn primary block" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Email me a code' }}</button>
+          <button class="btn primary block" [disabled]="busy()">{{ busy() ? 'Please wait…' : 'Continue' }}</button>
         </form>
       } @else {
         <h2 id="login-title">Check your email</h2>
